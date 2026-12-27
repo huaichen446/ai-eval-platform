@@ -1,0 +1,23 @@
+schema_version: "m3.0"
+id: m3-offline-csv-batch
+version: "1"
+suite_manifest: suites/m3-offline-batch.yaml
+model:
+  provider: inspect-mock
+  model: mockllm/model
+limits:
+  max_model_calls: 2
+  max_seconds: 120
+  max_output_tokens: 2048
+  concurrency: 1
+  automatic_retries: 0
+local_mock_script: fixed_then_submit
+local_mock_delay_seconds: 0.35
+repeats: 2
+concurrency: 2
+max_attempts: 2
+max_evaluation_attempts: 2
+lease_seconds: 15
+poll_seconds: 0.1
+database_url_env: AI_EVAL_DATABASE_URL
+output_dir: runs/m3

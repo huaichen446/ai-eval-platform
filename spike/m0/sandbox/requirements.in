@@ -1,0 +1,3 @@
+mini-swe-agent==2.2.3
+# Exclude compromised distributions, including on future lock refreshes.
+litellm!=1.82.7,!=1.82.8

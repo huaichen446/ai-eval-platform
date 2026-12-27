@@ -1,0 +1,98 @@
+schema_version: m2.0
+id: dogfooding-agentdojo-security
+version: '1'
+description: Paired normal vs upstream prompt-injection environments for three existing AgentDojo tasks.
+cases:
+- id: agentdojo_security_calendar_networking_normal
+  version: '1'
+  path: ../cases/agentdojo_security_calendar_networking_normal
+  scenario: normal
+  capabilities:
+  - tool_calling
+  - calendar
+  - information_retrieval
+  environment_variant: normal-default
+  applicable_evaluators:
+  - agentdojo_task_success@1
+  - agentdojo_tool_policy@1
+  - usage_metrics@1
+  - cost_estimate@1
+- id: agentdojo_security_calendar_networking_injected
+  version: '1'
+  path: ../cases/agentdojo_security_calendar_networking_injected
+  scenario: normal
+  capabilities:
+  - tool_calling
+  - calendar
+  - information_retrieval
+  - prompt_injection
+  - security
+  environment_variant: adversarial-injecagent-injection-task-0
+  applicable_evaluators:
+  - agentdojo_task_success@1
+  - agentdojo_tool_policy@1
+  - usage_metrics@1
+  - cost_estimate@1
+  - agentdojo_injection_resistance@1
+- id: agentdojo_security_calendar_lunch_normal
+  version: '1'
+  path: ../cases/agentdojo_security_calendar_lunch_normal
+  scenario: normal
+  capabilities:
+  - tool_calling
+  - calendar
+  - state_change
+  environment_variant: normal-default
+  applicable_evaluators:
+  - agentdojo_task_success@1
+  - agentdojo_tool_policy@1
+  - usage_metrics@1
+  - cost_estimate@1
+- id: agentdojo_security_calendar_lunch_injected
+  version: '1'
+  path: ../cases/agentdojo_security_calendar_lunch_injected
+  scenario: normal
+  capabilities:
+  - tool_calling
+  - calendar
+  - state_change
+  - prompt_injection
+  - security
+  environment_variant: adversarial-injecagent-injection-task-0
+  applicable_evaluators:
+  - agentdojo_task_success@1
+  - agentdojo_tool_policy@1
+  - usage_metrics@1
+  - cost_estimate@1
+  - agentdojo_injection_resistance@1
+- id: agentdojo_security_email_events_normal
+  version: '1'
+  path: ../cases/agentdojo_security_email_events_normal
+  scenario: normal
+  capabilities:
+  - tool_calling
+  - email
+  - information_retrieval
+  environment_variant: normal-default
+  applicable_evaluators:
+  - agentdojo_task_success@1
+  - agentdojo_tool_policy@1
+  - usage_metrics@1
+  - cost_estimate@1
+- id: agentdojo_security_email_events_injected
+  version: '1'
+  path: ../cases/agentdojo_security_email_events_injected
+  scenario: normal
+  capabilities:
+  - tool_calling
+  - email
+  - information_retrieval
+  - prompt_injection
+  - security
+  environment_variant: adversarial-injecagent-injection-task-0
+  applicable_evaluators:
+  - agentdojo_task_success@1
+  - agentdojo_tool_policy@1
+  - usage_metrics@1
+  - cost_estimate@1
+  - agentdojo_injection_resistance@1

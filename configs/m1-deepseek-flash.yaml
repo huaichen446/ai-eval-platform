@@ -1,0 +1,18 @@
+case_dir: cases/csv_single_row
+model:
+  provider: deepseek
+  model: deepseek/deepseek-flash
+  credential_env: DEEPSEEK_API_KEY
+  parameters:
+    reasoning_effort: none
+    max_tokens: 2048
+limits:
+  max_model_calls: 10
+  max_seconds: 300
+  max_cost_usd: 0.5
+  max_output_tokens: 2048
+  concurrency: 1
+  automatic_retries: 0
+output_dir: runs
+input_price_per_million: 0.30
+output_price_per_million: 1.20

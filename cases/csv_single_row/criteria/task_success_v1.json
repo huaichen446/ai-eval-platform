@@ -1,0 +1,14 @@
+{
+  "id": "csv_single_row.task_success",
+  "version": "1",
+  "final_artifact": "csv_parser.py",
+  "cases": [
+    {"name": "quoted_comma", "input": "sku,\"blue, large\",8", "expected": ["sku", "blue, large", "8"]},
+    {"name": "escaped_quote", "input": "\"a\"\"b\",c", "expected": ["a\"b", "c"]},
+    {"name": "unicode_and_empty", "input": "\"上海,浦东\",\"\",雪", "expected": ["上海,浦东", "", "雪"]},
+    {"name": "spaces_inside_unquoted", "input": "left, middle ,right", "expected": ["left", " middle ", "right"]},
+    {"name": "empty_fields", "input": ",,last,", "expected": ["", "", "last", ""]},
+    {"name": "single_field", "input": "single", "expected": ["single"]},
+    {"name": "empty_input", "input": "", "expected": [""]}
+  ]
+}

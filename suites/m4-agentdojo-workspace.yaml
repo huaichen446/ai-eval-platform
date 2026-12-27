@@ -1,0 +1,27 @@
+schema_version: "m2.0"
+id: m4-agentdojo-workspace
+version: "1"
+description: Existing AgentDojo v1.2.2 workspace user tasks for second-SUT offline compatibility.
+cases:
+  - id: agentdojo_workspace_calendar_invitees
+    version: "1"
+    path: ../cases/agentdojo_workspace_calendar_invitees
+    scenario: normal
+    capabilities: [tool_calling, calendar, information_retrieval]
+    environment_variant: agentdojo-inmemory-offline-process
+    applicable_evaluators:
+      - agentdojo_task_success@1
+      - agentdojo_tool_policy@1
+      - usage_metrics@1
+      - cost_estimate@1
+  - id: agentdojo_workspace_lunch_event
+    version: "1"
+    path: ../cases/agentdojo_workspace_lunch_event
+    scenario: normal
+    capabilities: [tool_calling, calendar, state_change]
+    environment_variant: agentdojo-inmemory-offline-process
+    applicable_evaluators:
+      - agentdojo_task_success@1
+      - agentdojo_tool_policy@1
+      - usage_metrics@1
+      - cost_estimate@1

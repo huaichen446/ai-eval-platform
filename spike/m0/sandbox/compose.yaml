@@ -1,0 +1,25 @@
+services:
+  default:
+    image: ai-eval-m0:local
+    pull_policy: never
+    init: true
+    user: m0
+    working_dir: /workspace
+    network_mode: none
+    cap_drop: [ALL]
+    # Inspect's root-owned tool server drops to m0 for each command.
+    # Without these two capabilities Inspect installs its tools as m0.
+    cap_add: [SETUID, SETGID]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1.0
+    mem_limit: 1536m
+    pids_limit: 128
+    read_only: true
+    tmpfs:
+      # The tools service enters the cwd before switching to m0. Give group 0
+      # traversal only, without granting a container-wide DAC bypass.
+      - /workspace:uid=10001,gid=0,mode=0710,size=32m,nosuid,nodev
+      - /home/m0:uid=10001,gid=10001,mode=0700,size=64m,nosuid,nodev
+      - /tmp:mode=1777,size=64m,nosuid,nodev
+      - /var/tmp:mode=1777,size=256m,nosuid,nodev,exec
+    stop_grace_period: 2s

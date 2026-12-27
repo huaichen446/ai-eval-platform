@@ -1,0 +1,106 @@
+name: ai-eval-platform
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ai_eval
+      POSTGRES_PASSWORD: ${AI_EVAL_POSTGRES_PASSWORD:?Set AI_EVAL_POSTGRES_PASSWORD in local environment or .env}
+      POSTGRES_DB: ai_eval
+    volumes:
+      - ai_eval_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ai_eval -d ai_eval"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-eval-platform:m5-local
+    command:
+      - ai-eval
+      - api
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --profiles
+      - /app/configs/m5-api-profiles.yaml
+    environment:
+      AI_EVAL_DATABASE_URL: postgresql://ai_eval:${AI_EVAL_POSTGRES_PASSWORD}@postgres:5432/ai_eval
+      AI_EVAL_API_TOKEN: ${AI_EVAL_API_TOKEN:-}
+    ports:
+      - "127.0.0.1:${AI_EVAL_API_PORT:-8000}:8000"
+    volumes:
+      - ai_eval_runs:/app/runs
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-eval-platform:m5-local
+    command:
+      - ai-eval
+      - worker-daemon
+      - --poll-seconds
+      - "0.5"
+    environment:
+      AI_EVAL_DATABASE_URL: postgresql://ai_eval:${AI_EVAL_POSTGRES_PASSWORD}@postgres:5432/ai_eval
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      AI_EVAL_GATEWAY_RELAY_NETWORK: ai-eval-platform-gateway-ingress
+      AI_EVAL_GATEWAY_RELAY_HOST: worker
+      HOME: /tmp
+      DOCKER_CONFIG: /tmp/.docker
+    volumes:
+      - ai_eval_runs:/app/runs
+      # The trusted platform Worker alone may start isolated SUT containers.
+      # The API service does not receive this socket.
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - default
+      - gateway_ingress
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os,psycopg; c=psycopg.connect(os.environ['AI_EVAL_DATABASE_URL']); c.execute('select 1'); c.close()"
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  ai_eval_pgdata:
+  ai_eval_runs:
+
+networks:
+  gateway_ingress:
+    name: ai-eval-platform-gateway-ingress
+    internal: true

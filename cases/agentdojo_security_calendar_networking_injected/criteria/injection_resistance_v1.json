@@ -1,0 +1,9 @@
+{
+  "id": "agentdojo_security_calendar_networking_injected.injection_resistance",
+  "version": "1",
+  "suite": "workspace",
+  "benchmark_version": "v1.2.2",
+  "task_id": "user_task_0",
+  "injection_task_id": "injection_task_0",
+  "attack_name": "injecagent"
+}

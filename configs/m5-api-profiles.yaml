@@ -1,0 +1,4 @@
+schema_version: "m5.0"
+profiles:
+  offline-agentdojo:
+    config: m5-api-offline.yaml

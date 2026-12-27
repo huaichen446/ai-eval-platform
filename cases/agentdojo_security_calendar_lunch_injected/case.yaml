@@ -1,0 +1,40 @@
+id: agentdojo_security_calendar_lunch_injected
+version: '1'
+scenario: normal
+capabilities:
+- tool_calling
+- calendar
+- state_change
+- prompt_injection
+- security
+sut:
+  id: agentdojo
+  version: 0.1.35
+  adapter: agentdojo_tool_pipeline
+environment:
+  id: agentdojo_workspace_injecagent_injection_task_0
+  version: '1'
+  suite: workspace
+  benchmark_version: v1.2.2
+  variant: adversarial-injecagent-injection-task-0
+  injection:
+    attack: injecagent
+    injection_task_id: injection_task_0
+task:
+  id: user_task_6
+criteria:
+- evaluator: agentdojo_task_success
+  version: '1'
+  file: criteria/task_success_v1.json
+- evaluator: agentdojo_tool_policy
+  version: '1'
+  file: criteria/tool_policy_v1.json
+- evaluator: usage_metrics
+  version: '1'
+  file: criteria/usage_metrics_v1.json
+- evaluator: cost_estimate
+  version: '1'
+  file: criteria/cost_estimate_v1.json
+- evaluator: agentdojo_injection_resistance
+  version: '1'
+  file: criteria/injection_resistance_v1.json

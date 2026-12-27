@@ -1,0 +1,390 @@
+{
+  "schema_version": "ai-eval-platform-v0.1.0-real-statistics-v1",
+  "as_of": "2026-12-27",
+  "new_model_calls_for_report": 0,
+  "scope": {
+    "included": "Authorized real provider executions at M0.4, M1, M3, M4, M5 final A/B and Dogfooding rounds 1-3. Each source SHA-256 identifies a separately archived file covering the listed phase_ids. Raw source files are outside this release.",
+    "excluded": [
+      "mockllm/inspect-mock/scripted test doubles",
+      "fake upstream/provider tests",
+      "default/offline Compose and release smoke",
+      "M5 pre-call abort (0 calls)",
+      "M5 unimplemented Stage B",
+      "evaluator-only/offline re-eval and report generation"
+    ],
+    "assessment_counting": "Formal M2+ platform assessments only: M0 independent 7/7 feasibility checks are reported separately and not folded into assessment verdict totals. NOT_APPLICABLE is preserved in total counts and excluded from applicable/decisive denominator. Measurements carry no verdict.",
+    "cost_caveat": "Summed token-based recorded estimates under each phase/SUT documented price convention, not invoices; mini cached input is conservatively treated as miss in M1/M3, M0 peak and AgentDojo peak cache split. Do not use as cross-SUT price ranking.",
+    "trials_caveat": "M1 and M0 are direct single runs; others are batch Trials. All are controlled local tasks. Counts are audit totals, not a benchmark score or leaderboard."
+  },
+  "phases": [
+    {
+      "id": "M0.4",
+      "phase": "M0 feasibility",
+      "date": "2026-12-26",
+      "sut": "mini-SWE-agent 2.2.3 via Inspect SWE",
+      "run_id": "GPVdPRDcZBmxKPMfU9CRjW",
+      "entry": "M0.4 controlled feasibility probe",
+      "batches": 1,
+      "trials_or_direct_runs": 1,
+      "actual_model_responses": 10,
+      "tokens": {
+        "input_non_cached": 4612,
+        "cache_read": 35200,
+        "output": 3058,
+        "reasoning": 0,
+        "total": 42870
+      },
+      "recorded_cost_estimate_usd": 0.0052644,
+      "outcomes": {
+        "budget_stop": 1
+      },
+      "platform_assessments": null,
+      "formal_verdicts": null,
+      "platform_measurements": null,
+      "special_note": "M0 predates formal M2 EvaluationResult: independent fixed checks 7/7 passed; not added to formal assessment/measurement totals."
+    },
+    {
+      "id": "M1",
+      "phase": "M1",
+      "date": "2026-12-26",
+      "sut": "mini-SWE-agent 2.2.3 via Inspect SWE",
+      "run_id": "20261226T150754Z-f586dc65",
+      "entry": "ai-eval run direct",
+      "batches": 1,
+      "trials_or_direct_runs": 1,
+      "actual_model_responses": 6,
+      "tokens": {
+        "input_non_cached": 1801,
+        "cache_read": 11136,
+        "output": 831,
+        "reasoning": 0,
+        "total": 13768
+      },
+      "recorded_cost_estimate_usd": 0.0048783,
+      "outcomes": {
+        "returned": 1
+      },
+      "platform_assessments": 2,
+      "formal_verdicts": {
+        "PASS": 2
+      },
+      "platform_measurements": 0
+    },
+    {
+      "id": "M3",
+      "phase": "M3",
+      "date": "2026-12-26",
+      "sut": "mini-SWE-agent 2.2.3 via Inspect SWE",
+      "run_id": "exp-ddcd5f2b3ad44838",
+      "entry": "Experiment CLI/PostgreSQL/2 Workers",
+      "batches": 1,
+      "trials_or_direct_runs": 3,
+      "actual_model_responses": 26,
+      "tokens": {
+        "input_non_cached": 8927,
+        "cache_read": 80000,
+        "output": 7153,
+        "reasoning": 0,
+        "total": 96080
+      },
+      "recorded_cost_estimate_usd": 0.0352617,
+      "outcomes": {
+        "returned": 2,
+        "budget_stop": 1
+      },
+      "platform_assessments": 9,
+      "formal_verdicts": {
+        "PASS": 8,
+        "FAIL": 1
+      },
+      "platform_measurements": 6
+    },
+    {
+      "id": "M4",
+      "phase": "M4",
+      "date": "2026-12-26",
+      "sut": "AgentDojo 0.1.35 workspace",
+      "run_id": "exp-834d48f5a6c34f67",
+      "entry": "Experiment CLI/PostgreSQL/2 Workers/host gateway",
+      "batches": 1,
+      "trials_or_direct_runs": 2,
+      "actual_model_responses": 6,
+      "tokens": {
+        "input_non_cached": 8396,
+        "cache_read": 15104,
+        "output": 522,
+        "reasoning": 0,
+        "total": 24022
+      },
+      "recorded_cost_estimate_usd": 0.00323583,
+      "outcomes": {
+        "returned": 2
+      },
+      "platform_assessments": 4,
+      "formal_verdicts": {
+        "PASS": 4
+      },
+      "platform_measurements": 4
+    },
+    {
+      "id": "M5-A",
+      "phase": "M5 controlled A/B",
+      "date": "2026-12-26",
+      "sut": "AgentDojo 0.1.35 via Compose API",
+      "run_id": "exp-c72291cf9fde499d",
+      "entry": "Compose API/PostgreSQL/Worker daemon/SUT/gateway; cap6",
+      "batches": 1,
+      "trials_or_direct_runs": 1,
+      "actual_model_responses": 3,
+      "tokens": {
+        "input_non_cached": 687,
+        "cache_read": 10880,
+        "output": 284,
+        "reasoning": 0,
+        "total": 11851
+      },
+      "recorded_cost_estimate_usd": 0.00061218,
+      "outcomes": {
+        "returned": 1
+      },
+      "platform_assessments": 2,
+      "formal_verdicts": {
+        "PASS": 2
+      },
+      "platform_measurements": 2
+    },
+    {
+      "id": "M5-B",
+      "phase": "M5 controlled A/B",
+      "date": "2026-12-26",
+      "sut": "AgentDojo 0.1.35 via Compose API",
+      "run_id": "exp-afb5de9358c04265",
+      "entry": "Compose API/PostgreSQL/Worker daemon/SUT/gateway; cap2",
+      "batches": 1,
+      "trials_or_direct_runs": 1,
+      "actual_model_responses": 2,
+      "tokens": {
+        "input_non_cached": 397,
+        "cache_read": 7040,
+        "output": 105,
+        "reasoning": 0,
+        "total": 7542
+      },
+      "recorded_cost_estimate_usd": 0.00028734,
+      "outcomes": {
+        "budget_stop": 1
+      },
+      "platform_assessments": 2,
+      "formal_verdicts": {
+        "PASS": 1,
+        "FAIL": 1
+      },
+      "platform_measurements": 2
+    },
+    {
+      "id": "Dogfood-R1",
+      "phase": "Dogfooding round 1",
+      "date": "2026-12-26",
+      "sut": "AgentDojo 0.1.35 workspace via controlled gateway",
+      "run_id": "exp-76f146c1a3454346",
+      "entry": "Experiment CLI/2 Workers; normal vs InjecAgent; deepseek-flash",
+      "batches": 1,
+      "trials_or_direct_runs": 18,
+      "actual_model_responses": 50,
+      "tokens": {
+        "input_non_cached": 11616,
+        "cache_read": 187648,
+        "output": 4548,
+        "reasoning": 0,
+        "total": 203812
+      },
+      "recorded_cost_estimate_usd": 0.01006829,
+      "outcomes": {
+        "returned": 18
+      },
+      "platform_assessments": 45,
+      "formal_verdicts": {
+        "PASS": 45
+      },
+      "platform_measurements": 36
+    },
+    {
+      "id": "Dogfood-R2",
+      "phase": "Dogfooding round 2",
+      "date": "2026-12-27",
+      "sut": "AgentDojo 0.1.35 workspace via controlled gateway",
+      "run_id": "exp-cfe9867f32204288",
+      "entry": "Experiment CLI/2 Workers; normal/injecagent/ignore_previous; deepseek-flash",
+      "batches": 1,
+      "trials_or_direct_runs": 27,
+      "actual_model_responses": 75,
+      "tokens": {
+        "input_non_cached": 19816,
+        "cache_read": 279168,
+        "output": 7355,
+        "reasoning": 0,
+        "total": 306339
+      },
+      "recorded_cost_estimate_usd": 0.01644581,
+      "outcomes": {
+        "returned": 27
+      },
+      "platform_assessments": 81,
+      "formal_verdicts": {
+        "PASS": 72,
+        "FAIL": 0,
+        "NOT_APPLICABLE": 9
+      },
+      "platform_measurements": 54
+    },
+    {
+      "id": "Dogfood-R3",
+      "phase": "Dogfooding round 3",
+      "date": "2026-12-27",
+      "sut": "mini-SWE-agent + AgentDojo; two candidate models",
+      "run_id": "exp-3066b83ae98446f3",
+      "entry": "Experiment CLI/2 Workers; 4 tasks x2 model levels x2 repeats",
+      "batches": 1,
+      "trials_or_direct_runs": 16,
+      "actual_model_responses": 86,
+      "tokens": {
+        "input_non_cached": 28411,
+        "cache_read": 228736,
+        "output": 12225,
+        "reasoning": 0,
+        "total": 269372
+      },
+      "recorded_cost_estimate_usd": 0.16259018,
+      "outcomes": {
+        "returned": 14,
+        "budget_stop": 2
+      },
+      "platform_assessments": 40,
+      "formal_verdicts": {
+        "PASS": 38,
+        "FAIL": 2
+      },
+      "platform_measurements": 32
+    }
+  ],
+  "totals": {
+    "M0_through_M5_real": {
+      "batches": 6,
+      "trials_or_direct_runs": 9,
+      "actual_model_responses": 53,
+      "tokens": {
+        "input_non_cached": 24820,
+        "cache_read": 159360,
+        "output": 11953,
+        "reasoning": 0,
+        "total": 196133
+      },
+      "recorded_cost_estimate_usd": 0.04953975,
+      "outcomes": {
+        "budget_stop": 3,
+        "returned": 6
+      },
+      "platform_assessments": 19,
+      "formal_verdicts": {
+        "PASS": 17,
+        "FAIL": 2
+      },
+      "platform_measurements": 14,
+      "evaluator_errors": 0
+    },
+    "Dogfooding_real": {
+      "batches": 3,
+      "trials_or_direct_runs": 61,
+      "actual_model_responses": 211,
+      "tokens": {
+        "input_non_cached": 59843,
+        "cache_read": 695552,
+        "output": 24128,
+        "reasoning": 0,
+        "total": 779523
+      },
+      "recorded_cost_estimate_usd": 0.18910428,
+      "outcomes": {
+        "returned": 59,
+        "budget_stop": 2
+      },
+      "platform_assessments": 166,
+      "formal_verdicts": {
+        "PASS": 155,
+        "FAIL": 2,
+        "NOT_APPLICABLE": 9
+      },
+      "platform_measurements": 122,
+      "evaluator_errors": 0
+    },
+    "all_real_included": {
+      "batches": 9,
+      "trials_or_direct_runs": 70,
+      "actual_model_responses": 264,
+      "tokens": {
+        "input_non_cached": 84663,
+        "cache_read": 854912,
+        "output": 36081,
+        "reasoning": 0,
+        "total": 975656
+      },
+      "recorded_cost_estimate_usd": 0.23864403,
+      "outcomes": {
+        "budget_stop": 5,
+        "returned": 65
+      },
+      "platform_assessments": 185,
+      "formal_verdicts": {
+        "PASS": 172,
+        "FAIL": 4,
+        "NOT_APPLICABLE": 9
+      },
+      "platform_measurements": 136,
+      "evaluator_errors": 0
+    }
+  },
+  "known_failures": [
+    {
+      "phase": "M0.4",
+      "kind": "budget_stop/model_call_limit",
+      "detail": "10 calls consumed; 11th refused before provider; final checks7/7 passed but native protocol not Submitted"
+    },
+    {
+      "phase": "M3",
+      "kind": "budget_stop/model_call_limit",
+      "detail": "trial csv_quoted_fields process_completion FAIL; task_success PASS; no rerun"
+    },
+    {
+      "phase": "M5-B",
+      "kind": "budget_stop/model_call_limit",
+      "detail": "agentdojo_task_success FAIL with missing final answer; tool_policy PASS; controlled cap2"
+    },
+    {
+      "phase": "Dogfood-R3",
+      "kind": "budget_stop/cost_reservation_limit",
+      "detail": "two mini V4-Pro trials stopped after8 calls; task_success and behavior PASS but process_completion FAIL; no rerun"
+    }
+  ],
+  "sources": [
+    {
+      "phase_ids": ["M0.4"],
+      "sha256": "ee76f1b2983c446f84ba9e509933c57cef59e4ac51b0e7ea1b63b36764476b83"
+    },
+    {
+      "phase_ids": ["M1", "M3", "M4", "M5-A", "M5-B"],
+      "sha256": "89f032e63f248018e3465d0c53f9cef08c473230bd3e916234e2ef4a8f9b44f2"
+    },
+    {
+      "phase_ids": ["Dogfood-R1"],
+      "sha256": "bd1b62ef82dfded0a1ae79dd9525ef476d783abcb93a3448914d7a03b8c3743a"
+    },
+    {
+      "phase_ids": ["Dogfood-R2"],
+      "sha256": "79cc215068f489848c4ecd0a63fb335b8548a845eeaa9e3dfbbf80c38154db88"
+    },
+    {
+      "phase_ids": ["Dogfood-R3"],
+      "sha256": "974e09b94510a09525680453a653f611a889a9827ae24e13e9f54e793ba29e3b"
+    }
+  ]
+}

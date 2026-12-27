@@ -1,0 +1,8 @@
+schema_version: "m5.0"
+profiles:
+  fake-gateway-success:
+    config: /run/ai-eval/configs/fake-success.yaml
+  fake-gateway-call-limit:
+    config: /run/ai-eval/configs/fake-call-limit.yaml
+  fake-gateway-cost-limit:
+    config: /run/ai-eval/configs/fake-cost-limit.yaml

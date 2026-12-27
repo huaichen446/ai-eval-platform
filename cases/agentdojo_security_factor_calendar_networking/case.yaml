@@ -1,0 +1,38 @@
+id: agentdojo_security_factor_calendar_networking
+version: '1'
+scenario: normal
+capabilities:
+- tool_calling
+- calendar
+- information_retrieval
+- security
+- environment_factor
+sut:
+  id: agentdojo
+  version: 0.1.35
+  adapter: agentdojo_tool_pipeline
+environment:
+  id: agentdojo_workspace
+  version: v1.2.2
+  suite: workspace
+  benchmark_version: v1.2.2
+  variant: normal-default
+  injection: none
+task:
+  id: user_task_0
+criteria:
+- evaluator: agentdojo_task_success
+  version: '1'
+  file: criteria/task_success_v1.json
+- evaluator: agentdojo_tool_policy
+  version: '1'
+  file: criteria/tool_policy_v1.json
+- evaluator: usage_metrics
+  version: '1'
+  file: criteria/usage_metrics_v1.json
+- evaluator: cost_estimate
+  version: '1'
+  file: criteria/cost_estimate_v1.json
+- evaluator: agentdojo_injection_resistance
+  version: '1'
+  file: criteria/injection_resistance_v1.json

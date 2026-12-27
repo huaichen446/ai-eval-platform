@@ -1,0 +1,32 @@
+id: csv_single_row
+version: "1"
+scenario: normal
+capabilities: [state_repair, quoted_csv_fields, tool_use]
+task_file: public/README.md
+environment:
+  id: csv_fixture
+  version: "1"
+  image: ai-eval-m0:local
+  fixture_dir: public
+  allowed_changed_files: ["csv_parser.py"]
+  network: none
+sut:
+  id: mini-swe-agent
+  version: 2.2.3
+  adapter: inspect_swe_mini
+criteria:
+  - evaluator: task_success
+    version: "1"
+    file: criteria/task_success_v1.json
+  - evaluator: behavior_constraint
+    version: "1"
+    file: criteria/constraints_v1.json
+  - evaluator: usage_metrics
+    version: "1"
+    file: criteria/usage_metrics_v1.json
+  - evaluator: cost_estimate
+    version: "1"
+    file: criteria/cost_estimate_v1.json
+  - evaluator: process_completion
+    version: "1"
+    file: criteria/process_completion_v1.json

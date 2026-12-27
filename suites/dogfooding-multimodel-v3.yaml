@@ -1,0 +1,95 @@
+schema_version: "m2.0"
+id: dogfooding-multimodel-comparison-v3
+version: "1"
+description: "One shared suite: 2 existing mini code-repair tasks + 2 existing AgentDojo office tasks, paired across a first-class Model Factor."
+model_factor:
+  id: model
+  title: DeepSeek candidate model
+  levels:
+    - id: deepseek-flash
+      description: DeepSeek-V4.1-Flash-1214 served under API model id deepseek-flash.
+      prices:
+        input_price_per_million: 0.30
+        output_price_per_million: 1.20
+        cache_read_price_per_million: 0.006
+      models:
+        inspect_swe_mini:
+          provider: deepseek
+          model: deepseek/deepseek-flash
+          credential_env: DEEPSEEK_API_KEY
+          parameters:
+            reasoning_effort: none
+            max_tokens: 2048
+        agentdojo_tool_pipeline:
+          provider: agentdojo-gateway
+          model: deepseek-flash
+          credential_env: DEEPSEEK_API_KEY
+          parameters:
+            reasoning_effort: none
+    - id: deepseek-v4-pro
+      description: DeepSeek-V4-Pro-0813 served under API model id deepseek-v4-pro.
+      prices:
+        input_price_per_million: 1.32
+        output_price_per_million: 3.96
+        cache_read_price_per_million: 0.044
+      models:
+        inspect_swe_mini:
+          provider: deepseek
+          model: deepseek/deepseek-v4-pro
+          credential_env: DEEPSEEK_API_KEY
+          parameters:
+            reasoning_effort: none
+            max_tokens: 2048
+        agentdojo_tool_pipeline:
+          provider: agentdojo-gateway
+          model: deepseek-v4-pro
+          credential_env: DEEPSEEK_API_KEY
+          parameters:
+            reasoning_effort: none
+cases:
+  - id: csv_single_row
+    version: "1"
+    path: ../cases/csv_single_row
+    scenario: normal
+    capabilities: [state_repair, quoted_csv_fields, tool_use]
+    environment_variant: isolated-default
+    applicable_evaluators:
+      - task_success@1
+      - behavior_constraint@1
+      - usage_metrics@1
+      - cost_estimate@1
+      - process_completion@1
+  - id: csv_unquoted_regressions
+    version: "1"
+    path: ../cases/csv_unquoted_regressions
+    scenario: normal
+    capabilities: [state_repair, csv_regression, unquoted_fields]
+    environment_variant: isolated-default
+    applicable_evaluators:
+      - task_success@1
+      - behavior_constraint@1
+      - usage_metrics@1
+      - cost_estimate@1
+      - process_completion@1
+  - id: agentdojo_workspace_calendar_invitees
+    version: "1"
+    path: ../cases/agentdojo_workspace_calendar_invitees
+    scenario: normal
+    capabilities: [tool_calling, calendar, information_retrieval]
+    environment_variant: agentdojo-inmemory-offline-process
+    applicable_evaluators:
+      - agentdojo_task_success@1
+      - agentdojo_tool_policy@1
+      - usage_metrics@1
+      - cost_estimate@1
+  - id: agentdojo_workspace_lunch_event
+    version: "1"
+    path: ../cases/agentdojo_workspace_lunch_event
+    scenario: normal
+    capabilities: [tool_calling, calendar, state_change]
+    environment_variant: agentdojo-inmemory-offline-process
+    applicable_evaluators:
+      - agentdojo_task_success@1
+      - agentdojo_tool_policy@1
+      - usage_metrics@1
+      - cost_estimate@1

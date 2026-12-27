@@ -1,0 +1,40 @@
+# Local Python environments, generated caches and credentials
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+.env
+.env.*
+!.env.example
+
+# Local runs, raw logs and release evidence
+/spike/m0/runs/
+/runs/
+/spike/m0/logs/
+/logs/
+/docs/evidence/
+/docs/spike/evidence/
+*.log
+*.eval
+
+# Local-only archives, credentials and editor files
+/.local/
+/HANDOVER.md
+*.pem
+*.key
+*.p12
+*.pfx
+*.session
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

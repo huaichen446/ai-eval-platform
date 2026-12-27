@@ -1,0 +1,17 @@
+schema_version: "m2.0"
+id: m2-core
+version: "1"
+description: Versioned first-slice suite; cases declare their own task, environment and criteria.
+cases:
+  - id: csv_single_row
+    version: "1"
+    path: ../cases/csv_single_row
+    scenario: normal
+    capabilities: [state_repair, quoted_csv_fields, tool_use]
+    environment_variant: isolated-default
+    applicable_evaluators:
+      - task_success@1
+      - behavior_constraint@1
+      - usage_metrics@1
+      - cost_estimate@1
+      - process_completion@1

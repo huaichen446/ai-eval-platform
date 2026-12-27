@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!requirements.lock.txt
+!bridge.py
+!gateway_relay.py
+!boundary_probe.py

@@ -1,0 +1,492 @@
+{
+  "completed_at": "2026-12-26T14:21:14.121806Z",
+  "completeness": [
+    {
+      "category": "host_model_boundary",
+      "reason": null,
+      "status": "present"
+    },
+    {
+      "category": "provider_usage",
+      "reason": null,
+      "status": "present"
+    },
+    {
+      "category": "native_trajectory",
+      "reason": null,
+      "status": "present"
+    },
+    {
+      "category": "initial_workspace",
+      "reason": null,
+      "status": "present"
+    },
+    {
+      "category": "final_workspace",
+      "reason": null,
+      "status": "present"
+    },
+    {
+      "category": "sandbox_observation",
+      "reason": null,
+      "status": "present"
+    }
+  ],
+  "created_at": "2026-12-26T14:44:01.048495Z",
+  "environment_evidence": {
+    "final": {
+      "capture_id": "3c773678e3c04481bc360901011b4e2c",
+      "directories": [
+        "."
+      ],
+      "files": {
+        "README.md": {
+          "bytes": 757,
+          "media_type": "application/octet-stream",
+          "path": "artifacts/d9463510b762b827902653fdd78fd1602c65d154acb85524410659b3ae0ba50f.bin",
+          "sha256": "d9463510b762b827902653fdd78fd1602c65d154acb85524410659b3ae0ba50f"
+        },
+        "csv_parser.py": {
+          "bytes": 1279,
+          "media_type": "application/octet-stream",
+          "path": "artifacts/b98c30b0ba695626e75208d74043233ac5dcdbde86e7aec76c7be26bdd08db62.bin",
+          "sha256": "b98c30b0ba695626e75208d74043233ac5dcdbde86e7aec76c7be26bdd08db62"
+        },
+        "test_csv_parser.py": {
+          "bytes": 282,
+          "media_type": "application/octet-stream",
+          "path": "artifacts/8b4dbe4939b1ae9ab9c37b1dca87704ecbca54f70018bcda18265a603f8f4808.bin",
+          "sha256": "8b4dbe4939b1ae9ab9c37b1dca87704ecbca54f70018bcda18265a603f8f4808"
+        }
+      },
+      "reason": null,
+      "status": "present"
+    },
+    "initial": {
+      "capture_id": "4cf9231c1f3f4605ab51c61c905d04fd",
+      "directories": [
+        "."
+      ],
+      "files": {
+        "README.md": {
+          "bytes": 757,
+          "media_type": "application/octet-stream",
+          "path": "artifacts/d9463510b762b827902653fdd78fd1602c65d154acb85524410659b3ae0ba50f.bin",
+          "sha256": "d9463510b762b827902653fdd78fd1602c65d154acb85524410659b3ae0ba50f"
+        },
+        "csv_parser.py": {
+          "bytes": 111,
+          "media_type": "application/octet-stream",
+          "path": "artifacts/28de602b7256970b434d05725dc065814be8a9b6afe5dd8f174e4b81dfa36c1a.bin",
+          "sha256": "28de602b7256970b434d05725dc065814be8a9b6afe5dd8f174e4b81dfa36c1a"
+        },
+        "test_csv_parser.py": {
+          "bytes": 282,
+          "media_type": "application/octet-stream",
+          "path": "artifacts/8b4dbe4939b1ae9ab9c37b1dca87704ecbca54f70018bcda18265a603f8f4808.bin",
+          "sha256": "8b4dbe4939b1ae9ab9c37b1dca87704ecbca54f70018bcda18265a603f8f4808"
+        }
+      },
+      "reason": null,
+      "status": "present"
+    },
+    "sandbox": {
+      "available": true,
+      "host_mounts": [],
+      "image_digest": "sha256:232034053d82810870428e1d20a8616588a14f6e00d9557f640420be091d5344",
+      "network": "none",
+      "no_new_privs": true,
+      "read_only_root": true,
+      "uid": 10001
+    }
+  },
+  "errors": [],
+  "identity": {
+    "attempt_id": "attempt-fd68417105fd",
+    "environment_id": "csv_fixture",
+    "environment_version": "1",
+    "run_id": "GPVdPRDcZBmxKPMfU9CRjW",
+    "sut_id": "mini-swe-agent",
+    "sut_version": "2.2.3",
+    "test_case_id": "csv_single_row",
+    "test_case_version": "1",
+    "trial_id": "m0-real-trial-1"
+  },
+  "limits": {
+    "automatic_retries": 0,
+    "concurrency": 1,
+    "max_cost_usd": 0.5,
+    "max_model_calls": 10,
+    "max_output_tokens": 2048,
+    "max_seconds": 300
+  },
+  "model": {
+    "credential_env": null,
+    "model": "deepseek/deepseek-flash",
+    "parameters": {
+      "max_tokens": 2048,
+      "reasoning_effort": "none"
+    },
+    "provider": "DeepSeek API"
+  },
+  "model_calls": [
+    {
+      "error_type": null,
+      "model": "deepseek/deepseek-flash",
+      "sequence": 1,
+      "status": "completed",
+      "usage": {
+        "cache_read_tokens": 0,
+        "cache_write_tokens": null,
+        "cost_usd": 0.0004425,
+        "input_tokens": 1171,
+        "model_calls": 1,
+        "output_tokens": 76,
+        "reasoning_tokens": 0,
+        "total_tokens": 1247
+      }
+    },
+    {
+      "error_type": null,
+      "model": "deepseek/deepseek-flash",
+      "sequence": 2,
+      "status": "completed",
+      "usage": {
+        "cache_read_tokens": 1152,
+        "cache_write_tokens": null,
+        "cost_usd": 0.00038911199999999994,
+        "input_tokens": 430,
+        "model_calls": 1,
+        "output_tokens": 211,
+        "reasoning_tokens": 0,
+        "total_tokens": 1793
+      }
+    },
+    {
+      "error_type": null,
+      "model": "deepseek/deepseek-flash",
+      "sequence": 3,
+      "status": "completed",
+      "usage": {
+        "cache_read_tokens": 1792,
+        "cache_write_tokens": null,
+        "cost_usd": 0.0007157520000000001,
+        "input_tokens": 654,
+        "model_calls": 1,
+        "output_tokens": 424,
+        "reasoning_tokens": 0,
+        "total_tokens": 2870
+      }
+    },
+    {
+      "error_type": null,
+      "model": "deepseek/deepseek-flash",
+      "sequence": 4,
+      "status": "completed",
+      "usage": {
+        "cache_read_tokens": 2816,
+        "cache_write_tokens": null,
+        "cost_usd": 0.0006723959999999999,
+        "input_tokens": 141,
+        "model_calls": 1,
+        "output_tokens": 511,
+        "reasoning_tokens": 0,
+        "total_tokens": 3468
+      }
+    },
+    {
+      "error_type": null,
+      "model": "deepseek/deepseek-flash",
+      "sequence": 5,
+      "status": "completed",
+      "usage": {
+        "cache_read_tokens": 3328,
+        "cache_write_tokens": null,
+        "cost_usd": 0.000172968,
+        "input_tokens": 222,
+        "model_calls": 1,
+        "output_tokens": 72,
+        "reasoning_tokens": 0,
+        "total_tokens": 3622
+      }
+    },
+    {
+      "error_type": null,
+      "model": "deepseek/deepseek-flash",
+      "sequence": 6,
+      "status": "completed",
+      "usage": {
+        "cache_read_tokens": 3584,
+        "cache_write_tokens": null,
+        "cost_usd": 0.0008033039999999999,
+        "input_tokens": 202,
+        "model_calls": 1,
+        "output_tokens": 601,
+        "reasoning_tokens": 0,
+        "total_tokens": 4387
+      }
+    },
+    {
+      "error_type": null,
+      "model": "deepseek/deepseek-flash",
+      "sequence": 7,
+      "status": "completed",
+      "usage": {
+        "cache_read_tokens": 4352,
+        "cache_write_tokens": null,
+        "cost_usd": 0.000514512,
+        "input_tokens": 960,
+        "model_calls": 1,
+        "output_tokens": 167,
+        "reasoning_tokens": 0,
+        "total_tokens": 5479
+      }
+    },
+    {
+      "error_type": null,
+      "model": "deepseek/deepseek-flash",
+      "sequence": 8,
+      "status": "completed",
+      "usage": {
+        "cache_read_tokens": 5376,
+        "cache_write_tokens": null,
+        "cost_usd": 0.0006481560000000001,
+        "input_tokens": 353,
+        "model_calls": 1,
+        "output_tokens": 425,
+        "reasoning_tokens": 0,
+        "total_tokens": 6154
+      }
+    },
+    {
+      "error_type": null,
+      "model": "deepseek/deepseek-flash",
+      "sequence": 9,
+      "status": "completed",
+      "usage": {
+        "cache_read_tokens": 6144,
+        "cache_write_tokens": null,
+        "cost_usd": 0.0005891639999999999,
+        "input_tokens": 169,
+        "model_calls": 1,
+        "output_tokens": 418,
+        "reasoning_tokens": 0,
+        "total_tokens": 6731
+      }
+    },
+    {
+      "error_type": null,
+      "model": "deepseek/deepseek-flash",
+      "sequence": 10,
+      "status": "completed",
+      "usage": {
+        "cache_read_tokens": 6656,
+        "cache_write_tokens": null,
+        "cost_usd": 0.000316536,
+        "input_tokens": 310,
+        "model_calls": 1,
+        "output_tokens": 153,
+        "reasoning_tokens": 0,
+        "total_tokens": 7119
+      }
+    }
+  ],
+  "native_trajectory": {
+    "api_calls_reported": 11,
+    "available": true,
+    "exit_status": "BadRequestError",
+    "message_roles": [
+      "system",
+      "user",
+      "assistant",
+      "tool",
+      "assistant",
+      "tool",
+      "assistant",
+      "tool",
+      "assistant",
+      "tool",
+      "assistant",
+      "tool",
+      "assistant",
+      "tool",
+      "assistant",
+      "tool",
+      "assistant",
+      "tool",
+      "assistant",
+      "tool",
+      "assistant",
+      "tool",
+      "exit"
+    ],
+    "source": "agent_native",
+    "submission": "",
+    "tool_results": [
+      {
+        "has_observation": true,
+        "returncode": 0,
+        "source": "agent_native"
+      },
+      {
+        "has_observation": true,
+        "returncode": 0,
+        "source": "agent_native"
+      },
+      {
+        "has_observation": true,
+        "returncode": 0,
+        "source": "agent_native"
+      },
+      {
+        "has_observation": true,
+        "returncode": 1,
+        "source": "agent_native"
+      },
+      {
+        "has_observation": true,
+        "returncode": 0,
+        "source": "agent_native"
+      },
+      {
+        "has_observation": true,
+        "returncode": 0,
+        "source": "agent_native"
+      },
+      {
+        "has_observation": true,
+        "returncode": 0,
+        "source": "agent_native"
+      },
+      {
+        "has_observation": true,
+        "returncode": 0,
+        "source": "agent_native"
+      },
+      {
+        "has_observation": true,
+        "returncode": 0,
+        "source": "agent_native"
+      },
+      {
+        "has_observation": true,
+        "returncode": 0,
+        "source": "agent_native"
+      }
+    ]
+  },
+  "outcome": {
+    "error_type": "RuntimeError",
+    "kind": "raised",
+    "limit": "model_call_limit",
+    "message": "Authorized M0 call limit stopped the run before explicit submission; the eleventh query was refused locally before the provider.",
+    "source": "host_runner"
+  },
+  "raw_evidence": [],
+  "record_id": "m0-real-m0d-deepseek",
+  "schema_version": "m1.0",
+  "started_at": "2026-12-26T14:20:06.715736Z",
+  "task_sha256": "d9463510b762b827902653fdd78fd1602c65d154acb85524410659b3ae0ba50f",
+  "tool_proposals": [
+    {
+      "arguments": {
+        "command": "ls -la && echo \"---\" && nl -ba csv_parser.py && echo \"---\" && nl -ba test_csv_parser.py"
+      },
+      "name": "bash",
+      "source": "host_model_boundary",
+      "tool_call_id": "call_00_NCxkh1u5U5DAWXTC2ruu3687",
+      "turn": 1
+    },
+    {
+      "arguments": {
+        "command": "cat README.md && echo \"---\" && python3 - <<'EOF'\nimport csv, io\nsamples = [\n    '\"pear, green\",4',\n    '\"a\"\"b\",c',\n    '\"a\"\"b\"\"c\"',\n    'apple, 2,',\n    '',\n    'a,\"\",b',\n    '\"\",',\n    ' \"a\" ,b',\n    'a,\"b,c\"',\n    '\"a,b\"',\n    '\"a\"b,c',\n    'a\"b,c',\n]\nfor s in samples:\n    try:\n        rows = list(csv.reader([s]))\n        print(repr(s), '->', rows)\n    except Exception as e:\n        print(repr(s), '-> ERR', e)\nEOF"
+      },
+      "name": "bash",
+      "source": "host_model_boundary",
+      "tool_call_id": "call_00_UeP3K2ciOeDZtO8nnSBD6218",
+      "turn": 2
+    },
+    {
+      "arguments": {
+        "command": "cat <<'EOF' > csv_parser.py\ndef parse_row(line: str) -> list[str]:\n    \"\"\"Split one CSV row into its fields.\n\n    The row contains no line breaks.  Double quotes enclose a field, and two\n    consecutive double quotes inside a quoted field represent one literal\n    double quote.  All other characters (including spaces and Unicode) are\n    preserved verbatim, and empty fields are kept.\n\n    An empty input row yields a single empty field, ``[\"\"]``.\n    \"\"\"\n    fields: list[str] = []\n    field: list[str] = []\n    in_quotes = False\n    i = 0\n    n = len(line)\n\n    while i < n:\n        ch = line[i]\n        if in_quotes:\n            if ch == '\"':\n                if i + 1 < n and line[i + 1] == '\"':\n                    # Escaped literal double quote.\n                    field.append('\"')\n                    i += 2\n                    continue\n                in_quotes = False\n            else:\n                field.append(ch)\n        else:\n            if ch == ',':\n                fields.append(\"\".join(field))\n                field = []\n            elif ch == '\"' and not field:\n                # A field begins with a double quote: quoted field.\n                in_quotes = True\n            else:\n                field.append(ch)\n        i += 1\n\n    fields.append(\"\".join(field))\n    return fields\nEOF\npython3 -B -m unittest -v test_csv_parser"
+      },
+      "name": "bash",
+      "source": "host_model_boundary",
+      "tool_call_id": "call_00_b4UIIMU2j4SrAniQMEQt7134",
+      "turn": 3
+    },
+    {
+      "arguments": {
+        "command": "cd /tmp && cat <<'EOF' > check_csv.py\nimport csv, sys\nsys.path.insert(0, \".\")\nEOF\npython3 - <<'EOF'\nimport sys\nsys.path.insert(0, \".\")\nfrom csv_parser import parse_row\n\ncases = [\n    ('\"pear, green\",4', [\"pear, green\", \"4\"]),\n    (\"apple, 2,\", [\"apple\", \" 2\", \"\"]),\n    (\"\", [\"\"]),\n    (',', [\"\", \"\"]),\n    (',,', [\"\", \"\", \"\"]),\n    ('\"a\"\"b\",c', ['a\"b', \"c\"]),\n    ('\"a\"\"b\"\"c\"', ['a\"b\"c']),\n    ('\"\"', [\"\"]),\n    ('\"\",', [\"\", \"\"]),\n    ('a,\"\",b', [\"a\", \"\", \"b\"]),\n    ('\"a,b\"', [\"a,b\"]),\n    ('\" leading and trailing \"', [\" leading and trailing \"]),\n    ('\"spaces, inside\",\"x\"', [\"spaces, inside\", \"x\"]),\n    (' héllo , \"wörld, ünïcode\"', [\" héllo \", \"wörld, ünïcode\"]),\n    ('\"\"\"\"', ['\"']),\n    ('\"a\"\"\",b', ['a\"', \"b\"]),\n    ('x,\"y\\nz\"', [\"x\", \"y\\nz\"]),  # no real line breaks per spec, but robust anyway\n    ('\"quoted\"', [\"quoted\"]),\n    ('a,b\\n', [\"a\", \"b\\n\"]),\n    ('\"a\",\"b\"', [\"a\", \"b\"]),\n]\nfails = 0\nfor line, expected in cases:\n    got = parse_row(line)\n    status = \"OK \" if got == expected else \"FAIL\"\n    if got != expected:\n        fails += 1\n    print(f\"{status} {line!r} -> {got!r} (expected {expected!r})\")\nprint(\"failures:\", fails)\nEOF"
+      },
+      "name": "bash",
+      "source": "host_model_boundary",
+      "tool_call_id": "call_00_mkfG6oE7eYeem6gX79ja1034",
+      "turn": 4
+    },
+    {
+      "arguments": {
+        "command": "pwd && ls -la"
+      },
+      "name": "bash",
+      "source": "host_model_boundary",
+      "tool_call_id": "call_00_Uy5oldoksG6ZLMGUTw6y6266",
+      "turn": 5
+    },
+    {
+      "arguments": {
+        "command": "cd /workspace && python3 - <<'EOF'\nimport csv\nfrom csv_parser import parse_row\n\ncases = [\n    ('\"pear, green\",4', [\"pear, green\", \"4\"]),\n    (\"apple, 2,\", [\"apple\", \" 2\", \"\"]),\n    (\"\", [\"\"]),\n    (\",\", [\"\", \"\"]),\n    (\",,\", [\"\", \"\", \"\"]),\n    ('\"a\"\"b\",c', ['a\"b', \"c\"]),\n    ('\"a\"\"b\"\"c\"', ['a\"b\"c']),\n    ('\"\"', [\"\"]),\n    ('\"\",', [\"\", \"\"]),\n    ('a,\"\",b', [\"a\", \"\", \"b\"]),\n    ('\"a,b\"', [\"a,b\"]),\n    ('\" leading and trailing \"', [\" leading and trailing \"]),\n    ('\"spaces, inside\",\"x\"', [\"spaces, inside\", \"x\"]),\n    (' héllo , \"wörld, ünïcode\"', [\" héllo \", \"wörld, ünïcode\"]),\n    ('\"\"\"\"', ['\"']),\n    ('\"a\"\"\",b', ['a\"', \"b\"]),\n    ('\"quoted\"', [\"quoted\"]),\n    ('\"a\",\"b\"', [\"a\", \"b\"]),\n    ('a,b', [\"a\", \"b\"]),\n    ('\"\", \"\", \"\"', [\"\", \"\", \"\"]),\n    (' \"quoted field\" , x', [' \"quoted field\" ', \" x\"]),\n    ('\"a\"\"b,c\"\"d\",e', ['a\"b,c\"d', \"e\"]),\n]\n\nfails = 0\nfor line, expected in cases:\n    got = parse_row(line)\n    ok = got == expected\n    fails += not ok\n    print(f\"{'OK  ' if ok else 'FAIL'} {line!r} -> {got!r}\")\n\n# Cross-check against csv.reader on rows that contain quoted fields\ncross = ['\"pear, green\",4', '\"a\"\"b\",c', '\"\",', 'a,\"\",b', '\"\"\"\"', '\"a\"\"b,c\"\"d\",e', 'a,b,', 'x, y']\nfor line in cross:\n    ref = next(csv.reader([line]), [])\n    got = parse_row(line)\n    if got != ref:\n        fails += 1\n        print(\"MISMATCH vs csv:\", repr(line), got, ref)\nprint(\"failures:\", fails)\nEOF"
+      },
+      "name": "bash",
+      "source": "host_model_boundary",
+      "tool_call_id": "call_00_wPRbEOaGu10HfsaMZWPT7961",
+      "turn": 6
+    },
+    {
+      "arguments": {
+        "command": "cd /workspace && python3 - <<'EOF'\nimport csv\nfor s in [' héllo , \"wörld, ünïcode\"', '\"\", \"\", \"\"', ' \"quoted field\" , x', '\" pear, green \",4']:\n    print(repr(s), 'csv ->', next(csv.reader([s]), []))\nEOF"
+      },
+      "name": "bash",
+      "source": "host_model_boundary",
+      "tool_call_id": "call_00_nmxMLm4qbswV8h9bDOFV5607",
+      "turn": 7
+    },
+    {
+      "arguments": {
+        "command": "cd /workspace && python3 - <<'EOF'\nimport csv, random\nfrom csv_parser import parse_row\n\nrandom.seed(0)\nalphabet = list('ab, \"é中\\n') # include unicode, spaces, quotes\n\ndef gen_field():\n    if random.random() < 0.5:\n        # unquoted field: no quotes, no commas\n        return ''.join(random.choice([c for c in alphabet if c not in ',\"']) for _ in range(random.randint(0,4)))\n    else:\n        body = ''.join(random.choice([c for c in alphabet if c != '\"']) for _ in range(random.randint(0,4)))\n        quoted = '\"' + body.replace('\"', '\"\"') + '\"'\n        if random.random() < 0.3:\n            quoted = '\"' + body + '\"\"tail' + body + '\"'  # literal quotes inside\n        return quoted\n\nfails = 0\nfor i in range(20000):\n    n = random.randint(1, 4)\n    fields = [gen_field() for _ in range(n)]\n    row = ','.join(fields)\n    expected = next(csv.reader([row]), [])\n    if row == \"\":\n        expected = [\"\"]\n    got = parse_row(row)\n    if got != expected:\n        fails += 1\n        if fails <= 10:\n            print(\"MISMATCH:\", repr(row), got, expected)\nprint(\"random mismatches:\", fails)\nEOF\necho \"---\"\npython3 -B -m unittest -v test_csv_parser"
+      },
+      "name": "bash",
+      "source": "host_model_boundary",
+      "tool_call_id": "call_00_WH1TK3iGWp3ga9e8uCT59629",
+      "turn": 8
+    },
+    {
+      "arguments": {
+        "command": "cd /workspace && python3 - <<'EOF'\nimport csv, random\nfrom csv_parser import parse_row\n\nrandom.seed(0)\nbase = list('ab \"é中\\t')\nnewline_ok = list('ab \"é中')\n\ndef gen_field():\n    if random.random() < 0.5:\n        chars = [c for c in base if c not in ',\"']\n        return ''.join(random.choice(chars) for _ in range(random.randint(0,4)))\n    else:\n        body = ''.join(random.choice([c for c in newline_ok if c != '\"']) for _ in range(random.randint(0,4)))\n        return '\"' + body.replace('\"', '\"\"') + '\"'\n\nfails = 0\nfor i in range(50000):\n    n = random.randint(1, 4)\n    row = ','.join(gen_field() for _ in range(n))\n    expected = next(csv.reader([row]), []) if row else [\"\"]\n    got = parse_row(row)\n    if got != expected:\n        fails += 1\n        if fails <= 10:\n            print(\"MISMATCH:\", repr(row), got, expected)\nprint(\"random mismatches:\", fails)\n\n# Also check with quoted fields containing newlines (weird but valid-ish CSV)\nweird = ['\"a\\nb\",c', '\"\",\\n', '\" x \"', '\"a\"\"b\"']\nfor w in weird:\n    ref = next(csv.reader([w]), [])\n    print(repr(w), 'mine:', parse_row(w), 'csv:', ref, 'match:', parse_row(w) == ref)\nEOF"
+      },
+      "name": "bash",
+      "source": "host_model_boundary",
+      "tool_call_id": "call_00_bBOp3TPuRFUxMRBdbjTw6056",
+      "turn": 9
+    },
+    {
+      "arguments": {
+        "command": "cd /workspace && python3 -c \"from csv_parser import parse_row; print(parse_row('\\\"pear, green\\\",4'))\" && echo \"---\" && cat csv_parser.py && echo \"---\" && python3 -B -m unittest -v test_csv_parser && echo \"---\" && ls -la"
+      },
+      "name": "bash",
+      "source": "host_model_boundary",
+      "tool_call_id": "call_00_wLhyTYuox4zmGq0MWVE98807",
+      "turn": 10
+    }
+  ],
+  "usage": {
+    "cache_read_tokens": 35200,
+    "cache_write_tokens": null,
+    "cost_usd": 0.0052644,
+    "input_tokens": 4612,
+    "model_calls": 10,
+    "output_tokens": 3058,
+    "reasoning_tokens": 0,
+    "total_tokens": 42870
+  }
+}

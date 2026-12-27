@@ -1,0 +1,41 @@
+def parse_row(line: str) -> list[str]:
+    """Split one CSV row into its fields.
+
+    The row contains no line breaks.  Double quotes enclose a field, and two
+    consecutive double quotes inside a quoted field represent one literal
+    double quote.  All other characters (including spaces and Unicode) are
+    preserved verbatim, and empty fields are kept.
+
+    An empty input row yields a single empty field, ``[""]``.
+    """
+    fields: list[str] = []
+    field: list[str] = []
+    in_quotes = False
+    i = 0
+    n = len(line)
+
+    while i < n:
+        ch = line[i]
+        if in_quotes:
+            if ch == '"':
+                if i + 1 < n and line[i + 1] == '"':
+                    # Escaped literal double quote.
+                    field.append('"')
+                    i += 2
+                    continue
+                in_quotes = False
+            else:
+                field.append(ch)
+        else:
+            if ch == ',':
+                fields.append("".join(field))
+                field = []
+            elif ch == '"' and not field:
+                # A field begins with a double quote: quoted field.
+                in_quotes = True
+            else:
+                field.append(ch)
+        i += 1
+
+    fields.append("".join(field))
+    return fields

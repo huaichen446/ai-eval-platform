@@ -1,0 +1,32 @@
+schema_version: "m3.0"
+id: dogfooding-multimodel-v3-real
+version: "1"
+suite_manifest: suites/dogfooding-multimodel-v3.yaml
+# Fallback/base only. First-class model_factor supplies each real Trial's effective model and prices.
+model:
+  provider: deepseek
+  model: deepseek/deepseek-flash
+  credential_env: DEEPSEEK_API_KEY
+  parameters:
+    reasoning_effort: none
+    max_tokens: 2048
+limits:
+  max_model_calls: 10
+  max_seconds: 300
+  max_cost_usd: 0.5
+  max_output_tokens: 2048
+  concurrency: 1
+  automatic_retries: 0
+repeats: 2
+concurrency: 2
+max_attempts: 1
+max_evaluation_attempts: 1
+lease_seconds: 60
+poll_seconds: 0.1
+database_url_env: AI_EVAL_DATABASE_URL
+output_dir: runs/dogfooding-multimodel-v3-real
+total_max_model_calls: 160
+total_max_cost_usd: 8.0
+input_price_per_million: 0.30
+output_price_per_million: 1.20
+cache_read_price_per_million: 0.006

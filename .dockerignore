@@ -1,0 +1,18 @@
+# Only send the platform's build and runtime inputs.
+*
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!src/
+!configs/
+!suites/
+!cases/
+!spike/m0/sandbox/
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*
+**/*.log
+**/*.key
+**/*.pem

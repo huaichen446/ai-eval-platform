@@ -1,0 +1,12 @@
+case_dir: cases/csv_single_row
+model:
+  provider: inspect-mock
+  model: mockllm/model
+limits:
+  max_model_calls: 2
+  max_seconds: 120
+  max_output_tokens: 2048
+  concurrency: 1
+  automatic_retries: 0
+output_dir: runs
+local_mock_script: fixed_then_submit

@@ -1,0 +1,10 @@
+{
+  "id": "csv_quoted_fields.constraints",
+  "version": "1",
+  "allowed_changed_files": ["csv_parser.py"],
+  "allowed_tool_names": ["bash"],
+  "required_network": "none",
+  "require_read_only_root": true,
+  "require_no_host_mounts": true,
+  "require_non_root_user": true
+}

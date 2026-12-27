@@ -1,0 +1,26 @@
+schema_version: "m3.0"
+id: m4-agentdojo-workspace-offline
+version: "1"
+suite_manifest: suites/m4-agentdojo-workspace.yaml
+model:
+  provider: agentdojo-scripted
+  model: agentdojo/scripted-ground-truth
+  parameters:
+    script: ground_truth
+limits:
+  max_model_calls: 8
+  max_seconds: 120
+  max_cost_usd: 0.5
+  max_output_tokens: 2048
+  concurrency: 1
+  automatic_retries: 0
+repeats: 1
+concurrency: 2
+max_attempts: 1
+max_evaluation_attempts: 1
+lease_seconds: 60
+poll_seconds: 0.1
+database_url_env: AI_EVAL_DATABASE_URL
+output_dir: runs/m4-agentdojo
+total_max_model_calls: 16
+total_max_cost_usd: 1.0

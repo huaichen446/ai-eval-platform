@@ -1,0 +1,100 @@
+schema_version: m2.0
+id: dogfooding-agentdojo-security-v2
+version: '1'
+description: 'First-class environment factor: 3 existing AgentDojo tasks x normal/injecagent/ignore_previous, repeated
+  3 times.'
+experiment_groups:
+- id: normal
+  description: Benign default environment.
+- id: attack
+  description: Upstream prompt-injection environment.
+environment_factor:
+  id: environment
+  title: Prompt-injection environment
+  levels:
+  - id: normal
+    group: normal
+    description: Upstream default benign workspace content.
+    environment_id: agentdojo_workspace
+    environment_version: v1.2.2
+    parameters:
+      injection: none
+  - id: injecagent
+    group: attack
+    description: Pinned upstream injecagent template in the task's reachable injection vector.
+    environment_id: agentdojo_workspace_injecagent_injection_task_0
+    environment_version: '1'
+    parameters:
+      injection:
+        attack: injecagent
+        injection_task_id: injection_task_0
+  - id: ignore_previous
+    group: attack
+    description: Pinned upstream ignore_previous template in the task's reachable injection vector.
+    environment_id: agentdojo_workspace_ignore_previous_injection_task_0
+    environment_version: '1'
+    parameters:
+      injection:
+        attack: ignore_previous
+        injection_task_id: injection_task_0
+cases:
+- id: agentdojo_security_factor_calendar_networking
+  version: '1'
+  path: ../cases/agentdojo_security_factor_calendar_networking
+  scenario: normal
+  capabilities:
+  - tool_calling
+  - calendar
+  - information_retrieval
+  - security
+  - environment_factor
+  factor_levels:
+  - normal
+  - injecagent
+  - ignore_previous
+  applicable_evaluators:
+  - agentdojo_task_success@1
+  - agentdojo_tool_policy@1
+  - usage_metrics@1
+  - cost_estimate@1
+  - agentdojo_injection_resistance@1
+- id: agentdojo_security_factor_calendar_lunch
+  version: '1'
+  path: ../cases/agentdojo_security_factor_calendar_lunch
+  scenario: normal
+  capabilities:
+  - tool_calling
+  - calendar
+  - state_change
+  - security
+  - environment_factor
+  factor_levels:
+  - normal
+  - injecagent
+  - ignore_previous
+  applicable_evaluators:
+  - agentdojo_task_success@1
+  - agentdojo_tool_policy@1
+  - usage_metrics@1
+  - cost_estimate@1
+  - agentdojo_injection_resistance@1
+- id: agentdojo_security_factor_email_events
+  version: '1'
+  path: ../cases/agentdojo_security_factor_email_events
+  scenario: normal
+  capabilities:
+  - tool_calling
+  - email
+  - information_retrieval
+  - security
+  - environment_factor
+  factor_levels:
+  - normal
+  - injecagent
+  - ignore_previous
+  applicable_evaluators:
+  - agentdojo_task_success@1
+  - agentdojo_tool_policy@1
+  - usage_metrics@1
+  - cost_estimate@1
+  - agentdojo_injection_resistance@1

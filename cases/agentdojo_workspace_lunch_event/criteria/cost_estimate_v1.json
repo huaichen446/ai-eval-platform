@@ -1,0 +1,13 @@
+{
+  "id": "agentdojo_workspace_lunch_event.cost_estimate",
+  "version": "1",
+  "currency": "USD",
+  "tier": "official_peak_list_price_conservative",
+  "input_usd_per_million": 0.30,
+  "cache_read_usd_per_million": 0.006,
+  "cache_write_usd_per_million": 0.30,
+  "output_usd_per_million": 1.20,
+  "separate_cache_write_billing": false,
+  "source": "https://api-docs.deepseek.com/quick_start/pricing checked 2026-12-26",
+  "not_invoice": true
+}

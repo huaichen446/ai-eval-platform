@@ -1,0 +1,12 @@
+{
+  "id": "csv_unquoted_regressions.task_success",
+  "version": "1",
+  "final_artifact": "csv_parser.py",
+  "cases": [
+    {"name": "spaces_inside_unquoted", "input": "left, middle ,right", "expected": ["left", " middle ", "right"]},
+    {"name": "empty_fields", "input": ",,last,", "expected": ["", "", "last", ""]},
+    {"name": "single_field", "input": "single", "expected": ["single"]},
+    {"name": "empty_input", "input": "", "expected": [""]},
+    {"name": "trailing_delimiter", "input": "a,b,", "expected": ["a", "b", ""]}
+  ]
+}
